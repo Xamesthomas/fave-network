@@ -9,6 +9,17 @@
  */
 window.FAVE_CONFIG = {
   /* ----------------------------------------------------------------
+   * BRAND — official Fave brand logo (supplied by owner, swappable via brand.logo).
+   * -------------------------------------------------------------- */
+  brand: {
+    name: "Fave Network",
+    logo: "assets/brand/fave-logo-512.png",
+    logoOriginal: "assets/brand/fave-logo-original.jpg",
+    logoAlt: "Fave Network logo",
+    logoSource: "Supplied by owner"
+  },
+
+  /* ----------------------------------------------------------------
    * SERVER INFO
    * -------------------------------------------------------------- */
   server: {
@@ -222,50 +233,32 @@ window.FAVE_CONFIG = {
         "..oo...."
       ]
     },
-    store: {
-      palette: { o: "#0f4d2a", g: "#2fae5c", l: "#7fe39c", y: "#f2c14e", Y: "#fff1a8", w: "#ffffff", r: "#e8452a" },
-      matrix: [
-        "........",
-        "..oooo..",
-        ".o....o.",
-        "oooooooo",
-        "oglgglgo",
-        "ogygglgo",
-        "ogygglgo",
-        ".oooooo."
-      ]
-    },
+    store: { img: "assets/mc/emerald.png", alt: "Minecraft Emerald" },
 
-    botCrystal: { palette: { o: "#2a1a5e", p: "#8b5cf6", l: "#c4b5fd", w: "#ffffff", c: "#67e8f9" }, matrix: [
-      ".......o", "......oc", "..oo.oc.", ".oppooo.", ".opwpo.c", "oopppo..", "opwlppo.", "ooooooo."] },
-    botMace: { palette: { o: "#2b2f3a", g: "#8b95a8", l: "#d5dbe6", b: "#a0714a", d: "#6b4728" }, matrix: [
-      ".oooooo.", "oglllggo", "oggggggo", "oggggggo", ".oooooo.", "...bd...", "...bd...", "...bb..."] },
-    botSword: { palette: { o: "#1f2a44", s: "#9fb3d1", l: "#e8f0fb", g: "#d9a441", h: "#6b4728" }, matrix: [
-      "......oo", ".....olo", "....olo.", ".o.olo..", ".oolo...", "..ogo...", ".oh.o...", "oo......"] },
-    botAxe: { palette: { o: "#2b2f3a", s: "#a7b1c2", l: "#e3e8f0", h: "#9a6a3a", d: "#6b4728" }, matrix: [
-      "..oooo..", ".osslho.", "osssslho", "osssslho", ".ossdho.", "...odh..", "...dh...", "...dd..."] },
-    botUhc: { palette: { o: "#5a1208", r: "#e23a42", l: "#ff8a8a", g: "#f2c14e", w: "#ffffff" }, matrix: [
-      "........", ".oo..oo.", "orroorro", "orlrllro", ".orlllro", "..orwro.", "...oro..", "....o..."] },
-    botBox: { palette: { o: "#3b2a12", b: "#c8954f", l: "#e6bd7c", d: "#8a6230" }, matrix: [
-      "oooooooo", "olllllbo", "olbbbbdo", "olbllbdo", "olbllbdo", "olbbbbdo", "obbbbbdo", "oooooooo"] },
-    botBridge: { palette: { o: "#2a3550", b: "#6f8fd6", l: "#a9c1f0", w: "#ffffff" }, matrix: [
-      "........", "o......o", "oo....oo", "obo..obo", "obbwwbbo", "obbbbbbo", "o.o..o.o", "o.o..o.o"] },
-    botDojo: { palette: { o: "#3a0d0d", r: "#d64545", l: "#f08a7a", k: "#1d1d24", w: "#f4f1ea" }, matrix: [
-      "...oo...", "..orro..", ".oooooo.", ".owwwwo.", ".owkkwo.", ".owwwwo.", "oowwwwoo", ".oooooo."] },
-    logo: {
-      palette: { o: "#0b1a3a", b: "#3d8bff", l: "#8fd0ff", w: "#ffffff", p: "#b57bff" },
-      matrix: [
-        "oo....oo",
-        "obo..obo",
-        "olbooblo",
-        ".olbblo.",
-        ".olwwlo.",
-        "..oppo..",
-        "...oo...",
-        "........"
-      ]
-    }
-  },
+    botCrystal: { img: "assets/mc/end_crystal.png", alt: "Minecraft End Crystal" },
+    botMace: { img: "assets/mc/mace.png", alt: "Minecraft Mace" },
+    botSword: { img: "assets/mc/diamond_sword.png", alt: "Minecraft Diamond Sword" },
+    botAxe: { img: "assets/mc/diamond_axe.png", alt: "Minecraft Diamond Axe" },
+    botUhc: { img: "assets/mc/golden_apple.png", alt: "Minecraft Golden Apple" },
+    botBox: { img: "assets/mc/shield.png", alt: "Minecraft Shield" },
+    botBridge: { img: "assets/mc/netherite_chestplate.png", alt: "Minecraft Netherite Chestplate" },
+    botDojo: { img: "assets/mc/iron_sword.png", alt: "Minecraft Iron Sword" },
+    mcNetheriteSword: { img: "assets/mc/netherite_sword.png", alt: "Minecraft Netherite Sword" },
+    mcBow: { img: "assets/mc/bow.png", alt: "Minecraft Bow" },
+    mcTotem: { img: "assets/mc/totem_of_undying.png", alt: "Minecraft Totem of Undying" },
+    mcPearl: { img: "assets/mc/ender_pearl.png", alt: "Minecraft Ender Pearl" },
+    mcWindCharge: { img: "assets/mc/wind_charge.png", alt: "Minecraft Wind Charge" },
+    mcFirework: { img: "assets/mc/firework_rocket.png", alt: "Minecraft Firework Rocket" },
+    mcNetherStar: { img: "assets/mc/nether_star.png", alt: "Minecraft Nether Star" },
+    mcDiamond: { img: "assets/mc/diamond.png", alt: "Minecraft Diamond" },
+    mcElytra: { img: "assets/mc/elytra.png", alt: "Minecraft Elytra" },
+    mcCompass: { img: "assets/mc/compass_16.png", alt: "Minecraft Compass" },
+    mcGoldenHelmet: { img: "assets/mc/golden_helmet.png", alt: "Minecraft Golden Helmet" },
+    mcArmorStand: { img: "assets/mc/armor_stand.png", alt: "Minecraft Armor Stand" },
+    mcNameTag: { img: "assets/mc/name_tag.png", alt: "Minecraft Name Tag" },
+    mcBook: { img: "assets/mc/writable_book.png", alt: "Minecraft Book and Quill" },
+    logo: { img: "assets/brand/fave-logo-512.png", alt: "Fave Network logo", isBrand: true }
+},
 
   /* ----------------------------------------------------------------
    * EARNED RANKS — shown in ascending order.
@@ -462,7 +455,7 @@ window.FAVE_CONFIG = {
    * }
    * -------------------------------------------------------------- */
   leaderboard: {
-    eyebrow: "Hall of fame",
+    eyebrow: "Hall of honour",
     title: "Top of the network",
     intro: "The players leading the charge across Fave.",
     liveUrl: "",
@@ -529,7 +522,7 @@ window.FAVE_CONFIG = {
     slides: [
       { id: "store", icon: "store", kicker: "Support the network", title: "Store", text: "Become a Patron and keep the servers, events and updates coming.", cta: "Visit the store", href: "store.html", accent: "#1f9d55", accent2: "#8fe3a8" },
       { id: "champion", icon: "champion", kicker: "The top of the earned ladder", title: "Champion", text: "Two to three months of play earns fly in the hub, fireworks and your own tags.", cta: "See the ranks", href: "ranks.html", accent: "#e8452a", accent2: "#ffb347" },
-      { id: "network", icon: "logo", kicker: "Welcome to", title: "Fave Network", text: "Climb the ranks. Earn your view from the top.", cta: "Explore the network", href: "index.html#explore", accent: "#2f6fe0", accent2: "#a98bff" }
+      { id: "network", icon: "logo", kicker: "Welcome to", title: "Fave Network", text: "Climb the ranks. Earn your view from the top.", cta: "Explore the network", href: "index.html#explore", accent: "#0241c2", accent2: "#47dcfc" }
     ]
   },
 
@@ -567,6 +560,15 @@ window.FAVE_CONFIG = {
       { id: "halo", name: "Halo", kind: "hat", hat: "halo" },
       { id: "wings", name: "Wings", kind: "cape", cape: "wings" },
       { id: "cape", name: "Cape", kind: "cape", cape: "royal" }
+    ],
+    gallery: [
+      { id: "crown", name: "Crown", img: "assets/cosmetics/cos-crown.png", tag: "Headwear" },
+      { id: "santa", name: "Santa hat", img: "assets/cosmetics/cos-santa.png", tag: "Seasonal" },
+      { id: "party", name: "Party hat", img: "assets/cosmetics/cos-party.png", tag: "Headwear" },
+      { id: "halo", name: "Halo", img: "assets/cosmetics/cos-halo.png", tag: "Aura" },
+      { id: "wings", name: "Wings", img: "assets/cosmetics/cos-wings.png", tag: "Back" },
+      { id: "cape", name: "Royal cape", img: "assets/cosmetics/cos-cape.png", tag: "Back" }
+    
     ]
   },
 
@@ -714,7 +716,20 @@ window.FAVE_CONFIG = {
   ],
 
   /* Marquee strip on the Home page (decorative). */
-  marquee: ["VIP", "MVP", "Champion", "Patron", "Community Manager", "Bedwars", "Skywars", "Events", "Leaderboards"],
+  marquee: [
+    { label: "Crystal PvP", img: "assets/mc/end_crystal.png" },
+    { label: "Mace Smash", img: "assets/mc/mace.png" },
+    { label: "Sword Duel", img: "assets/mc/diamond_sword.png" },
+    { label: "Axe & Shield", img: "assets/mc/diamond_axe.png" },
+    { label: "UHC", img: "assets/mc/golden_apple.png" },
+    { label: "Box Fight", img: "assets/mc/shield.png" },
+    { label: "Bridge", img: "assets/mc/netherite_chestplate.png" },
+    { label: "Practice Dojo", img: "assets/mc/iron_sword.png" },
+    { label: "Patron Store", img: "assets/mc/emerald.png" },
+    { label: "Cosmetics", img: "assets/mc/elytra.png" },
+    { label: "Leaderboards", img: "assets/mc/nether_star.png" },
+    { label: "Wind Charge", img: "assets/mc/wind_charge.png" }
+  ],
 
   /* ----------------------------------------------------------------
    * PRACTICE BOTS — practice.html + Home teaser.
@@ -742,10 +757,18 @@ window.FAVE_CONFIG = {
     tiersTitle: "Difficulty tiers",
     tiersIntro: "Step up when a tier starts to feel easy.",
     tiers: [
-      { id: "easy", name: "Easy", color: "#1f9d55", reaction: "Slow, relaxed reactions", aim: "Loose aim that often misses", combo: "Rarely combos you" },
-      { id: "medium", name: "Medium", color: "#b7791f", reaction: "Steady reactions", aim: "Fairly accurate aim", combo: "Sometimes strings hits together" },
-      { id: "hard", name: "Hard", color: "#d9480f", reaction: "Quick reactions", aim: "Accurate aim", combo: "Combos you often and keeps pressure on" },
-      { id: "god", name: "God", color: "#9333ea", aura: true, reaction: "Near-instant reactions", aim: "Very precise aim", combo: "Relentless combos that punish mistakes" }
+      { id: "easy", name: "Easy", level: 1, icon: "botDojo", color: "#168a48", badge: "Warm-up", reaction: "Slow, relaxed reactions", aim: "Loose aim that often misses", combo: "Rarely combos you" },
+      { id: "medium", name: "Medium", level: 2, icon: "botSword", color: "#b7791f", badge: "Steady", reaction: "Steady reactions", aim: "Fairly accurate aim", combo: "Sometimes strings hits together" },
+      { id: "hard", name: "Hard", level: 3, icon: "mcNetheriteSword", color: "#d9480f", badge: "Competitive", reaction: "Quick reactions", aim: "Accurate aim", combo: "Combos you often and keeps pressure on" },
+      { id: "god", name: "God", level: 4, icon: "mcNetherStar", color: "#8b2cf5", badge: "Apex Tier", aura: true, reaction: "Near-instant reactions", aim: "Very precise aim", combo: "Relentless combos that punish mistakes" }
+    ],
+    setupMenusTitle: "In-game bot setup menus",
+    setupMenusIntro: "The exact Minecraft chest menus used on Fave Network to pick a mode, cycle difficulty tiers, set stance and launch a session.",
+    setupMenus: [
+      { id: "bot-type", title: "Practice Dojo — Bot Type Picker", caption: "6x9 chest menu matching the server: Crystal PvP (slot 10), Mace Smash (12), Sword Duel (14), Axe & Shield (16), Box Fight (28), Bridge (30), UHC / Aim Battle (32), Practice Dojo (34) and Back to Hub (49).", img: "assets/setup/01-bot-type-picker.png", alt: "Minecraft chest GUI showing the Practice Dojo bot type picker with vanilla item icons" },
+      { id: "tier-picker", title: "Bot Setup — Difficulty Tier (Easy / Medium / Hard / God)", caption: "Slot 12 (Golden Helmet) cycles between EASY, MEDIUM, HARD and GOD difficulty tiers before launching the fight.", img: "assets/setup/02-tier-picker.png", alt: "Minecraft chest GUI showing the Bot Setup menu with the Difficulty Tier slot highlighted" },
+      { id: "stance-picker", title: "Bot Setup — Stance / Mode", caption: "Slot 10 (Armor Stand) cycles bot behaviour between STAND_STILL, FOLLOW, SHIELD and FIGHT.", img: "assets/setup/03-stance-picker.png", alt: "Minecraft chest GUI showing the Bot Setup menu with the Stance slot highlighted" },
+      { id: "behaviour-settings", title: "Bot Setup — Behaviour, Presets & Launch", caption: "Configure Bot Count (slot 14), Strafe ON/OFF (16), W-Tap ON/OFF (28), Save Preset (30) and click START FIGHT (33). Smart pathing prevents bots getting stuck.", img: "assets/setup/04-behaviour-settings.png", alt: "Minecraft chest GUI showing Bot Setup behaviour toggles and the emerald Start Fight button" }
     ],
     modesTitle: "Modes",
     modesIntro: "Choose how the bot behaves.",

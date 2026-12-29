@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fave Network — Ranks, Patrons &amp; Community</title>
-  <meta name="description" content="The official Fave Network site: earn VIP, MVP and Champion, support the server as a Patron, and see who tops the leaderboards.">
-  <meta name="theme-color" content="#f6f8fc">
-  <meta property="og:title" content="Fave Network — Ranks, Patrons &amp; Community">
-  <meta property="og:description" content="The official Fave Network site: earn VIP, MVP and Champion, support the server as a Patron, and see who tops the leaderboards.">
+  <title>Fave Network — Ranks, Patrons, Practice Bots &amp; Community</title>
+  <meta name="description" content="The official Fave Network site: earn VIP, MVP and Champion, train against Practice Bots from Easy to God, preview 3D cosmetics, and support the server as a Patron.">
+  <meta name="theme-color" content="#0241c2">
+  <meta property="og:title" content="Fave Network — Ranks, Patrons, Practice Bots &amp; Community">
+  <meta property="og:description" content="The official Fave Network site: earn VIP, MVP and Champion, train against Practice Bots from Easy to God, preview 3D cosmetics, and support the server as a Patron.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:image" content="assets/brand/fave-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/brand/fave-og.png">
+  <link rel="icon" href="assets/brand/fave-logo-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/fave-logo-180.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
@@ -26,16 +30,24 @@
       <canvas id="hero-particles" aria-hidden="true"></canvas>
       <div class="hero-orbit" id="hero-orbit" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="hero-eyebrow" data-hero-eyebrow></p>
-        <h1 class="wordmark wordmark-stacked" id="hero-title" data-wordmark><span class="wm-line">Fave</span><span class="wm-line">Network</span></h1>
-        <p class="hero-tagline" data-hero-tagline></p>
-        <p class="hero-sub" data-hero-sub></p>
+        <p class="hero-eyebrow" data-hero-eyebrow>Minecraft Network</p>
+        <div class="hero-logo-stage">
+          <img class="hero-logo-tile" data-hero-logo src="assets/brand/fave-logo-512.png" alt="Fave Network logo" width="320" height="320">
+        </div>
+        <h1 class="hero-brand-title" id="hero-title" data-brand-title>Fave Network</h1>
+        <p class="hero-tagline" data-hero-tagline>Climb the ranks. Earn your view from the top.</p>
+        <p class="hero-sub" data-hero-sub>VIP, MVP and Champion are earned through play. Patrons keep the network running.</p>
         <div class="hero-meta">
-          <span class="ip-pill"><code data-ip></code><button type="button" class="copy-btn" data-copy-ip>Copy IP</button></span>
-          <span class="status-pill" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text></span></span>
+          <span class="ip-pill"><code data-ip>play.example.invalid</code><button type="button" class="copy-btn" data-copy-ip>Copy IP</button></span>
+          <span class="status-pill" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>Checking status…</span></span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="practice.html">Train with Practice Bots</a>
+          <a class="btn btn-ghost" href="ranks.html">View Earned Ranks</a>
+          <a class="btn btn-ghost" href="store.html">Visit Store</a>
         </div>
 
-        <section class="slider" id="hero-slider" aria-roledescription="carousel" aria-label="Featured on Fave">
+        <section class="slider" id="hero-slider" aria-roledescription="carousel" aria-label="Featured on Fave Network">
           <div class="slider-viewport">
             <div class="slider-track" aria-live="off"></div>
           </div>
@@ -47,32 +59,56 @@
       </div>
     </section>
 
+    <section class="stats-band" aria-label="Network highlights">
+      <div class="container">
+        <ul class="stats-grid">
+          <li class="stat-tile reveal"><img class="mc-item stat-ic" src="assets/mc/end_crystal.png" alt="" width="32" height="32"><div><strong>8 Modes</strong><span>Practice Bot Styles</span></div></li>
+          <li class="stat-tile reveal"><img class="mc-item stat-ic" src="assets/mc/nether_star.png" alt="" width="32" height="32"><div><strong>4 Tiers</strong><span>Easy · Medium · Hard · God</span></div></li>
+          <li class="stat-tile reveal"><img class="mc-item stat-ic" src="assets/mc/diamond.png" alt="" width="32" height="32"><div><strong>3 Earned Ranks</strong><span>VIP, MVP &amp; Champion</span></div></li>
+          <li class="stat-tile reveal"><img class="mc-item stat-ic" src="assets/mc/emerald.png" alt="" width="32" height="32"><div><strong>Zero Pay-to-Win</strong><span>Cosmetic &amp; Hub Perks Only</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="marquee" id="marquee" aria-hidden="true"></div>
+
     <section class="section" id="explore" aria-labelledby="explore-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">Explore</p>
-          <h2 class="section-title" id="explore-title">Find your way around</h2>
-          <p class="section-intro">Ranks you earn, tiers that support the network, and the community behind it all.</p>
+          <p class="eyebrow">Explore Fave Network</p>
+          <h2 class="section-title" id="explore-title">Everything on the network</h2>
+          <p class="section-intro">Practice bots, earned ranks, Patron tiers, 3D cosmetics, leaderboards and live status.</p>
         </header>
-        <div class="explore-grid" id="explore-grid"></div>
+        <div class="explore-grid bento-grid" id="explore-grid"></div>
       </div>
     </section>
-    <div class="marquee" id="marquee" aria-hidden="true"></div>
 
-    <section class="section creators" id="creators" aria-labelledby="creators-title" hidden>
+    <section class="section section-alt practice-teaser-section" aria-labelledby="practice-teaser-title">
+      <div class="container">
+        <div class="practice-teaser reveal" id="practice-teaser"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="home-cos-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow" data-creators-eyebrow></p>
+          <p class="eyebrow">Cosmetic preview</p>
+          <h2 class="section-title" id="home-cos-title">Try hats, halos &amp; wings in 3D</h2>
+          <p class="section-intro">Rendered straight from our 3D skin viewer. Load any Java or Bedrock skin and test looks before you play.</p>
+        </header>
+        <div class="cos-showcase-grid" id="home-cosmetics-grid"></div>
+        <div class="section-cta-row"><a class="btn btn-primary" href="cosmetics.html">Open 3D Cosmetic Preview</a></div>
+      </div>
+    </section>
+
+    <section class="section section-alt creators" id="creators" aria-labelledby="creators-title" hidden>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-creators-eyebrow>Community</p>
           <h2 class="section-title" id="creators-title" data-creators-title>Featured creators</h2>
           <p class="section-intro" data-creators-intro></p>
         </header>
         <ul class="creator-grid" id="creator-grid"></ul>
-        <p class="creators-more"><a class="btn btn-ghost" href="community.html">Visit the community page</a></p>
-      </div>
-    </section>
-    <section class="section practice-teaser-section" aria-labelledby="practice-teaser-title">
-      <div class="container">
-        <div class="practice-teaser reveal" id="practice-teaser"></div>
       </div>
     </section>
   </main>

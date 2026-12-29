@@ -23,7 +23,14 @@
   /* ---------- pixel art ---------- */
   function pixelSVG(iconKey, label) {
     var icon = (CFG.icons || {})[iconKey];
-    if (!icon || !icon.matrix) return "";
+    if (!icon) return "";
+    if (icon.img) {
+      var cls = icon.isBrand ? "brand-tile" : "mc-item";
+      var alt = label || icon.alt || "";
+      var aria = alt ? ' alt="' + esc(alt) + '"' : ' alt=""';
+      return '<img class="' + cls + '" src="' + esc(icon.img) + '"' + aria + ' decoding="async">';
+    }
+    if (!icon.matrix) return "";
     var pal = icon.palette || {};
     var h = icon.matrix.length;
     var w = icon.matrix[0].length;
@@ -141,8 +148,9 @@
         return '<li><a href="' + esc(n.href) + '"' + (isActive(n) ? ' aria-current="page"' : "") + ">" + esc(n.label) + "</a></li>";
       }).join("") + "</ul></li>" : "";
     host.innerHTML = '<nav class="nav container" aria-label="Primary">' +
-      '<a class="brand" href="index.html" aria-label="' + esc(s.fullName || "Fave Network") + ' home">' +
-      '<span class="brand-icon" aria-hidden="true">' + pixelSVG("logo") + '</span><span class="brand-name">' + esc(s.name || "Fave") + "</span></a>" +
+      '<a class="brand" href="index.html" aria-label="' + esc((CFG.brand && CFG.brand.name) || s.fullName || "Fave Network") + ' home">' +
+      '<img class="brand-logo" src="' + esc((CFG.brand && CFG.brand.logo) || "assets/brand/fave-logo-512.png") + '" alt="' + esc((CFG.brand && CFG.brand.logoAlt) || "Fave Network logo") + '" width="42" height="42">' +
+      '<span class="brand-name">' + esc((CFG.brand && CFG.brand.name) || "Fave Network") + "</span></a>" +
       '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span aria-hidden="true"></span></button>' +
       '<ul class="nav-links" id="nav-links">' + items + moreHTML + "</ul></nav>";
 
@@ -186,14 +194,18 @@
   /* ---------- server info ---------- */
   function renderServer() {
     var s = CFG.server || {};
-    $$("[data-wordmark]").forEach(function (el) {
-      var lines = s.wordmarkLines || [s.name || "Fave"];
-      el.innerHTML = lines.map(function (l) { return '<span class="wm-line">' + esc(l) + "</span>"; }).join("");
-    });
-    setText("[data-hero-eyebrow]", s.heroEyebrow || s.fullName || "");
-    setText("[data-hero-tagline]", s.tagline || "");
-    setText("[data-hero-sub]", s.heroSub || "");
-    setText("[data-ip]", s.ip || "");
+    var b = CFG.brand || {};
+    var brandName = b.name || s.fullName || "Fave Network";
+    var logoImg = $("[data-hero-logo]");
+    if (logoImg) {
+      logoImg.src = b.logo || "assets/brand/fave-logo-512.png";
+      logoImg.alt = b.logoAlt || "Fave Network logo";
+    }
+    setText("[data-brand-title]", brandName);
+    setText("[data-hero-eyebrow]", s.heroEyebrow);
+    setText("[data-hero-tagline]", s.tagline);
+    setText("[data-hero-sub]", s.heroSub);
+    setText("[data-ip]", s.ip);
   }
 
   function initStatus() {
@@ -501,15 +513,18 @@
     var host = $("#explore-grid");
     if (!host) return;
     var cards = [
-      { icon: "vip", title: "Ranks", text: "VIP, MVP and Champion — earned by playing.", href: "ranks.html", accent: "#2f7fe6" },
-      { icon: "patron2", title: "Patron", text: "Support the network and wear the clover.", href: "patron.html", accent: "#2fae5c" },
-      { icon: "communityManager", title: "Community Manager", text: "A staff-adjacent rank you earn with the community.", href: "community-manager.html", accent: "#c2187f" },
-      { icon: "champion", title: "Leaderboards", text: "See who is leading the network.", href: "leaderboards.html", accent: "#e8452a" },
-      { icon: "mvp", title: "Cosmetics", text: "Preview hats, halos and wings on your own skin.", href: "cosmetics.html", accent: "#7b3fd1" },
-      { icon: "store", title: "Store", text: "Patron tiers in USD, EUR or GBP.", href: "store.html", accent: "#1f9d55" }
+      { href: "practice.html", icon: "botCrystal", badge: "8 Modes · 4 Tiers", title: "Practice Bots", text: "Train Crystal, Mace, Sword, Axe, UHC, Box Fight, Bridge and Dojo from Easy to God.", accent: "#0241c2", span: true },
+      { href: "ranks.html", icon: "mcDiamond", badge: "Earned by play", title: "Earned Ranks", text: "Climb VIP, MVP and Champion purely through gameplay — zero pay-to-win.", accent: "#0696f9" },
+      { href: "patron.html", icon: "store", badge: "Supporter", title: "Patron Tiers", text: "Green and gold clovers, supporter perks and multi-currency checkout.", accent: "#168a48" },
+      { href: "cosmetics.html", icon: "mcElytra", badge: "3D Preview", title: "Cosmetic Preview", text: "Load your Java or Bedrock skin and try hats, halos, wings and capes in 3D.", accent: "#8b2cf5" },
+      { href: "leaderboards.html", icon: "mcNetherStar", badge: "Competitive", title: "Leaderboards", text: "See who leads kills and wins across the network.", accent: "#d9480f" },
+      { href: "status.html", icon: "mcCompass", badge: "Live Ping", title: "Network Status", text: "Real-time player counts, service health and Discord bot indicators.", accent: "#0052d9", span: true }
     ];
-    host.innerHTML = cards.map(function (c) {
-      return '<a class="explore-card reveal" href="' + c.href + '" style="--accent:' + c.accent + '"><div class="icon-stage">' + pixelSVG(c.icon) + "</div><h3>" + esc(c.title) + "</h3><p>" + esc(c.text) + "</p></a>";
+    host.innerHTML = cards.map(function (c, i) {
+      return '<a class="explore-card reveal' + (c.span ? " is-wide" : "") + '" href="' + c.href + '" style="--accent:' + c.accent + ';--d:' + (i * 55) + 'ms">' +
+        '<div class="explore-top"><div class="icon-stage icon-stage-sm">' + pixelSVG(c.icon) + '</div><span class="micro-badge">' + esc(c.badge) + '</span></div>' +
+        "<h3>" + esc(c.title) + "</h3><p>" + esc(c.text) + "</p>" +
+        '<span class="card-cta" aria-hidden="true">Explore &rarr;</span></a>';
     }).join("");
   }
 
@@ -548,10 +563,12 @@
   /* ---------- marquee (decorative, transform-only animation) ---------- */
   function renderMarquee() {
     var host = $("#marquee");
-    var items = CFG.marquee || [];
-    if (!host || !items.length) return;
-    var seq = items.map(function (t) { return '<span class="marquee-item">' + esc(t) + '</span><span class="marquee-dot"></span>'; }).join("");
-    host.innerHTML = '<div class="marquee-track"><div class="marquee-seq">' + seq + '</div><div class="marquee-seq">' + seq + "</div></div>";
+    if (!host || !CFG.marquee || !CFG.marquee.length) return;
+    var items = CFG.marquee.map(function (w) {
+      if (typeof w === "string") return '<span>' + esc(w) + '</span><span class="sep" aria-hidden="true">&middot;</span>';
+      return '<span class="marquee-pill"><img class="mc-item marquee-ic" src="' + esc(w.img) + '" alt="" width="22" height="22">' + esc(w.label) + '</span>';
+    }).join("");
+    host.innerHTML = '<div class="marquee-track">' + items + items + "</div>";
   }
 
   /* ---------- pointer spotlight on cards (CSS vars, rAF-throttled) ---------- */
@@ -575,68 +592,186 @@
 
   /* ---------- practice bots ---------- */
   function renderPractice() {
-    var P = CFG.practice || {};
+    var P = CFG.practice;
+    if (!P) return;
+    var bots = P.bots || [], tiers = P.tiers || [], modes = P.modes || [], settings = P.settings || [];
     setText("[data-practice-eyebrow]", P.eyebrow);
     setText("[data-practice-title]", P.title);
     setText("[data-practice-intro]", P.intro);
-    setText("[data-bots-title]", P.botsTitle);
-    setText("[data-bots-intro]", P.botsIntro);
-    setText("[data-tiers-title]", P.tiersTitle);
-    setText("[data-tiers-intro]", P.tiersIntro);
-    setText("[data-modes-title]", P.modesTitle);
-    setText("[data-modes-intro]", P.modesIntro);
-    setText("[data-settings-title]", P.settingsTitle);
-    setText("[data-settings-intro]", P.settingsIntro);
-    setText("[data-picker-title]", P.pickerTitle);
-    setText("[data-picker-intro]", P.pickerIntro);
-    var bots = P.bots || [], tiers = P.tiers || [], modes = P.modes || [];
+    setText("[data-bots-title]", P.botsTitle); setText("[data-bots-intro]", P.botsIntro);
+    setText("[data-tiers-title]", P.tiersTitle); setText("[data-tiers-intro]", P.tiersIntro);
+    setText("[data-modes-title]", P.modesTitle); setText("[data-modes-intro]", P.modesIntro);
+    setText("[data-settings-title]", P.settingsTitle); setText("[data-settings-intro]", P.settingsIntro);
+    setText("[data-setup-title]", P.setupMenusTitle); setText("[data-setup-intro]", P.setupMenusIntro);
+    setText("[data-feature-title]", P.featureTitle); setText("[data-feature-text]", P.featureText);
+    setText("[data-picker-title]", P.pickerTitle); setText("[data-picker-intro]", P.pickerIntro);
+
+    var tierStripHTML = '<div class="bot-tier-strip" aria-label="Available difficulty tiers">' + tiers.map(function (t) {
+      return '<span class="bot-tier-pill" style="--tier:' + esc(t.color) + '">' + esc(t.name) + '</span>';
+    }).join("") + '</div>';
 
     var bg = $("#bot-grid");
-    if (bg) bg.innerHTML = bots.map(function (b) {
-      return '<li class="bot-card reveal" style="--accent:' + esc(b.accent) + '"><div class="bot-icon">' + pixelSVG(b.icon, b.name + " bot icon") + '</div><h3>' + esc(b.name) + "</h3><p>" + esc(b.text) + "</p></li>";
+    if (bg) bg.innerHTML = bots.map(function (b, i) {
+      return '<li class="bot-card reveal" style="--accent:' + esc(b.accent) + ';--d:' + (i * 45) + 'ms">' +
+        '<div class="bot-icon">' + pixelSVG(b.icon, b.name + " icon") + "</div>" +
+        "<h3>" + esc(b.name) + "</h3><p>" + esc(b.text) + "</p>" + tierStripHTML + "</li>";
     }).join("");
 
     var tg = $("#tier-grid");
-    if (tg) tg.innerHTML = tiers.map(function (t) {
-      return '<li class="tier-card reveal' + (t.aura ? " has-aura" : "") + '" style="--tier:' + esc(t.color) + '"><span class="tier-badge">' + esc(t.name) + "</span>" +
-        '<dl class="tier-traits"><div><dt>Reaction</dt><dd>' + esc(t.reaction) + "</dd></div><div><dt>Aim</dt><dd>" + esc(t.aim) + "</dd></div><div><dt>Combos</dt><dd>" + esc(t.combo) + "</dd></div></dl></li>";
+    if (tg) tg.innerHTML = tiers.map(function (t, i) {
+      var lvl = t.level || (i + 1);
+      var bars = "";
+      for (var k = 1; k <= 4; k++) bars += '<span class="meter-seg' + (k <= lvl ? " is-on" : "") + '"></span>';
+      return '<article class="tier-card reveal' + (t.aura ? " has-aura" : "") + '" style="--tier:' + esc(t.color) + ';--d:' + (i * 75) + 'ms">' +
+        '<div class="tier-card-top">' +
+          '<span class="tier-badge">' + esc(t.name) + '</span>' +
+          '<span class="tier-ic" aria-hidden="true">' + (t.icon ? pixelSVG(t.icon) : "") + '</span>' +
+        '</div>' +
+        '<div class="tier-meter-wrap"><span class="tier-subbadge">' + esc(t.badge || ("Tier " + lvl)) + '</span>' +
+          '<div class="tier-meter" role="img" aria-label="Difficulty ' + lvl + ' of 4">' + bars + '</div></div>' +
+        '<dl class="tier-traits">' +
+          '<div><dt>Reaction speed</dt><dd>' + esc(t.reaction) + "</dd></div>" +
+          '<div><dt>Aim</dt><dd>' + esc(t.aim) + "</dd></div>" +
+          '<div><dt>Combos</dt><dd>' + esc(t.combo) + "</dd></div>" +
+        "</dl></article>";
     }).join("");
 
     var mg = $("#mode-grid");
-    if (mg) mg.innerHTML = modes.map(function (m) {
-      return '<li class="mode-card reveal"><h3>' + esc(m.name) + "</h3><p>" + esc(m.text) + "</p></li>";
+    if (mg) mg.innerHTML = modes.map(function (m, i) {
+      return '<li class="mode-card reveal" style="--d:' + (i * 60) + 'ms"><h3>' + esc(m.name) + "</h3><p>" + esc(m.text) + "</p></li>";
     }).join("");
 
     var sg = $("#settings-grid");
-    if (sg) sg.innerHTML = (P.settings || []).map(function (x, i) {
-      return '<li class="setting-card reveal"><span class="setting-num" aria-hidden="true">' + (i + 1) + "</span><h3>" + esc(x.name) + "</h3><p>" + esc(x.text) + "</p></li>";
+    if (sg) sg.innerHTML = settings.map(function (x, i) {
+      return '<li class="setting-card reveal" style="--d:' + (i * 50) + 'ms"><h3>' + esc(x.name) + "</h3><p>" + esc(x.text) + "</p></li>";
     }).join("");
 
-    var pf = $("#pathing-feature");
-    if (pf) pf.innerHTML = '<div class="pathing-icon" aria-hidden="true">' + pixelSVG("botDojo") + '</div><div><h3>' + esc(P.featureTitle || "") + "</h3><p>" + esc(P.featureText || "") + "</p></div>";
-
-    var pk = $("#picker");
-    if (pk && bots.length && tiers.length && modes.length) {
-      var state = { bot: bots[0].id, tier: tiers[0].id, mode: modes[modes.length - 1].id };
-      function group(label, key, list) {
-        return '<fieldset class="picker-group"><legend>' + esc(label) + '</legend><div class="picker-options">' + list.map(function (x) {
-          return '<button type="button" class="picker-btn" data-key="' + key + '" data-id="' + esc(x.id) + '" aria-pressed="' + (state[key] === x.id) + '"' + (x.color ? ' style="--tier:' + esc(x.color) + '"' : "") + ">" + esc(x.name) + "</button>";
-        }).join("") + "</div></fieldset>";
+    var liveGui = $("#setup-gui-live");
+    if (liveGui) {
+      var guiDefs = {
+        dojo: {
+          tab: "Practice Dojo (Bot Types)",
+          title: "Practice Dojo",
+          titleColor: "#b42020",
+          defaultSlot: 10,
+          items: {
+            10: { img: "assets/mc/end_crystal.png", name: "Crystal PvP", color: "#ff55ff", lore: ["End crystal & anchor combat", "Click to configure bot"] },
+            12: { img: "assets/mc/mace.png", name: "Mace Smash", color: "#55ffff", lore: ["Wind charge & breach timing", "Click to configure bot"] },
+            14: { img: "assets/mc/diamond_sword.png", name: "Sword Duel", color: "#ffaa00", lore: ["Pure 1.9+ attack cooldown duels", "Click to configure bot"] },
+            16: { img: "assets/mc/diamond_axe.png", name: "Axe & Shield", color: "#55ff55", lore: ["Shield disable & crit punishes", "Click to configure bot"] },
+            28: { img: "assets/mc/shield.png", name: "Box Fight", color: "#ff5555", lore: ["Tight build-PvP pressure", "Click to configure bot"] },
+            30: { img: "assets/mc/netherite_chestplate.png", name: "Bridge", color: "#ffff55", lore: ["Knockback & lane control", "Click to configure bot"] },
+            32: { img: "assets/mc/bow.png", name: "UHC / Aim Battle", color: "#55ffff", lore: ["Bow aim & projectile dodge", "Click to configure bot"] },
+            34: { img: "assets/mc/iron_sword.png", name: "Practice Dojo", color: "#ffffff", lore: ["Open flat sparring ground", "Click to configure bot"] },
+            49: { img: "assets/mc/arrow.png", name: "Back to Hub", color: "#55ffff", lore: ["Return to main menu"] }
+          }
+        },
+        setup: {
+          tab: "Bot Setup (Tier, Stance & Settings)",
+          title: "Bot Setup - Crystal PvP",
+          titleColor: "#00738a",
+          defaultSlot: 12,
+          items: {
+            10: { img: "assets/mc/armor_stand.png", name: "Stance: FIGHT", color: "#55ffff", lore: ["Cycle: STAND_STILL / FOLLOW / SHIELD / FIGHT", "Click to cycle"] },
+            12: { img: "assets/mc/golden_helmet.png", name: "Tier: GOD", color: "#ff55ff", lore: ["Cycle: EASY / MEDIUM / HARD / GOD", "Near-instant reactions & tight combos", "Click to cycle"] },
+            14: { img: "assets/mc/head_steve.png", name: "Bot Count: 1", color: "#ffaa00", lore: ["Spawn 1 to 4 training bots", "Click to cycle"] },
+            16: { img: "assets/mc/lime_dye.png", name: "Strafe: ON", color: "#55ff55", lore: ["Circle & A/D strafe movement"] },
+            28: { img: "assets/mc/lime_dye.png", name: "W-Tap: ON", color: "#55ff55", lore: ["Sprint-reset knockback hits"] },
+            30: { img: "assets/mc/comparator.png", name: "Save Preset: ON", color: "#ffff55", lore: ["Last-used choices always restore automatically"] },
+            33: { img: "assets/mc/emerald.png", name: "START FIGHT", color: "#55ff55", lore: ["Launch Crystal PvP vs 1x GOD bot", "Smart pathing: anti-stuck obstacle navigation"] },
+            49: { img: "assets/mc/arrow.png", name: "Change Mode", color: "#55ffff", lore: ["Return to Practice Dojo"] }
+          }
+        }
+      };
+      var activeKey = "dojo";
+      var activeSlot = 10;
+      function drawGui() {
+        var g = guiDefs[activeKey];
+        var sel = g.items[activeSlot] || g.items[g.defaultSlot];
+        var tabs = '<div class="mc-gui-tabs" role="tablist" aria-label="In-game menu views">' +
+          Object.keys(guiDefs).map(function (k) {
+            return '<button type="button" class="picker-btn" role="tab" data-gui-tab="' + k + '" aria-selected="' + (k === activeKey) + '" aria-pressed="' + (k === activeKey) + '">' + esc(guiDefs[k].tab) + '</button>';
+          }).join("") + '</div>';
+        var slotsHTML = "";
+        for (var i = 0; i < 54; i++) {
+          var it = g.items[i];
+          if (it) {
+            slotsHTML += '<button type="button" class="mc-slot has-item' + (i === activeSlot ? " is-selected" : "") + '" data-gui-slot="' + i + '" aria-label="' + esc(it.name) + ' (Slot ' + i + ')"><img class="mc-item" src="' + esc(it.img) + '" alt="" width="32" height="32"></button>';
+          } else {
+            slotsHTML += '<span class="mc-slot" aria-hidden="true"></span>';
+          }
+        }
+        var tt = sel ? '<div class="mc-tooltip" role="status" aria-live="polite"><div class="mc-tt-title" style="color:' + esc(sel.color) + '">' + esc(sel.name) + ' <span class="mc-tt-slot">(Slot ' + activeSlot + ')</span></div>' +
+          sel.lore.map(function (l) { return '<div class="mc-tt-lore">' + esc(l) + '</div>'; }).join("") + '</div>' : "";
+        liveGui.innerHTML = tabs + '<div class="mc-chest-wrap"><div class="mc-chest">' +
+          '<div class="mc-chest-title" style="color:' + esc(g.titleColor) + '">' + esc(g.title) + '</div>' +
+          '<div class="mc-chest-grid">' + slotsHTML + '</div></div>' + tt + '</div>';
       }
-      pk.innerHTML = '<div class="picker-controls">' + group("Bot type", "bot", bots) + group("Difficulty", "tier", tiers) + group("Mode", "mode", modes) + "</div>" +
-        '<article class="picker-preview" id="picker-preview" aria-live="polite"></article>';
-      function find(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
+      liveGui.addEventListener("click", function (e) {
+        var tb = e.target.closest("[data-gui-tab]");
+        if (tb) { activeKey = tb.getAttribute("data-gui-tab"); activeSlot = guiDefs[activeKey].defaultSlot; drawGui(); return; }
+        var sl = e.target.closest("[data-gui-slot]");
+        if (sl) { activeSlot = Number(sl.getAttribute("data-gui-slot")); drawGui(); }
+      });
+      drawGui();
+    }
+
+    var gal = $("#setup-gallery");
+    if (gal && P.setupMenus) {
+      gal.innerHTML = P.setupMenus.map(function (m, i) {
+        return '<figure class="setup-card reveal" style="--d:' + (i * 60) + 'ms">' +
+          '<button type="button" class="setup-thumb-btn" data-lightbox-src="' + esc(m.img) + '" data-lightbox-title="' + esc(m.title) + '" data-lightbox-caption="' + esc(m.caption) + '" aria-label="Enlarge ' + esc(m.title) + '">' +
+            '<img class="setup-img" src="' + esc(m.img) + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async">' +
+            '<span class="setup-zoom">Click to enlarge</span>' +
+          '</button>' +
+          '<figcaption><h3>' + esc(m.title) + '</h3><p>' + esc(m.caption) + '</p></figcaption></figure>';
+      }).join("");
+
+      var lb = $("#gui-lightbox");
+      if (lb) {
+        var lbImg = $("#gui-lightbox-img");
+        var lbTitle = $("#gui-lightbox-title");
+        var lbCap = $("#gui-lightbox-caption");
+        function closeLb() { lb.hidden = true; document.body.style.overflow = ""; }
+        gal.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-lightbox-src]");
+          if (!btn) return;
+          lbImg.src = btn.getAttribute("data-lightbox-src");
+          lbImg.alt = btn.getAttribute("data-lightbox-title");
+          lbTitle.textContent = btn.getAttribute("data-lightbox-title");
+          lbCap.textContent = btn.getAttribute("data-lightbox-caption");
+          lb.hidden = false;
+          document.body.style.overflow = "hidden";
+          var closeBtn = $(".lightbox-close", lb);
+          if (closeBtn) closeBtn.focus();
+        });
+        lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lightbox-close")) closeLb(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+      }
+    }
+
+    var pk = $("#practice-picker");
+    if (pk && bots.length && tiers.length && modes.length) {
+      var state = { bot: bots[0].id, tier: tiers[3] ? tiers[3].id : tiers[0].id, mode: modes[3] ? modes[3].id : modes[0].id };
+      function row(label, key, list) {
+        return '<div class="picker-group"><span class="picker-label">' + esc(label) + '</span><div class="picker-btns">' + list.map(function (x) {
+          return '<button type="button" class="picker-btn" data-key="' + key + '" data-id="' + esc(x.id) + '" aria-pressed="' + (state[key] === x.id) + '"' + (x.color ? ' style="--tier:' + esc(x.color) + '"' : "") + ">" + esc(x.name) + "</button>";
+        }).join("") + "</div></div>";
+      }
+      pk.innerHTML = '<div class="picker-controls">' + row("Bot", "bot", bots) + row("Tier", "tier", tiers) + row("Mode", "mode", modes) + '</div><div class="picker-preview" id="picker-preview"></div>';
       function draw() {
-        var b = find(bots, state.bot), t = find(tiers, state.tier), m = find(modes, state.mode);
-        var pv = $("#picker-preview", pk);
+        var b = bots.filter(function (x) { return x.id === state.bot; })[0];
+        var t = tiers.filter(function (x) { return x.id === state.tier; })[0];
+        var m = modes.filter(function (x) { return x.id === state.mode; })[0];
+        var pv = $("#picker-preview");
         pv.style.setProperty("--tier", t.color);
         pv.style.setProperty("--accent", b.accent);
         pv.classList.toggle("has-aura", !!t.aura);
-        pv.innerHTML = '<div class="preview-icon">' + pixelSVG(b.icon, b.name + " bot icon") + "</div>" +
+        pv.innerHTML = '<div class="preview-icon">' + pixelSVG(b.icon) + '</div>' +
           '<p class="tier-label">' + esc(t.name) + " · " + esc(m.name) + "</p>" +
           '<h3 class="preview-title">' + esc(b.name) + " bot</h3>" +
           '<p class="preview-text">' + esc(b.text) + "</p>" +
-          '<dl class="tier-traits"><div><dt>Mode</dt><dd>' + esc(m.text) + "</dd></div><div><dt>Reaction</dt><dd>" + esc(t.reaction) + "</dd></div><div><dt>Aim</dt><dd>" + esc(t.aim) + "</dd></div><div><dt>Combos</dt><dd>" + esc(t.combo) + "</dd></div></dl>";
+          '<dl class="tier-traits"><div><dt>Mode</dt><dd>' + esc(m.text) + '</dd></div><div><dt>Reaction</dt><dd>' + esc(t.reaction) + '</dd></div><div><dt>Aim</dt><dd>' + esc(t.aim) + '</dd></div><div><dt>Combos</dt><dd>' + esc(t.combo) + '</dd></div></dl>';
         $$(".picker-btn", pk).forEach(function (btn) { btn.setAttribute("aria-pressed", String(state[btn.getAttribute("data-key")] === btn.getAttribute("data-id"))); });
       }
       pk.addEventListener("click", function (e) {
@@ -650,10 +785,39 @@
 
     var teaser = $("#practice-teaser");
     if (teaser) {
-      teaser.innerHTML = '<div class="teaser-icons" aria-hidden="true">' + bots.slice(0, 4).map(function (b) { return '<span class="teaser-icon">' + pixelSVG(b.icon) + "</span>"; }).join("") + "</div>" +
-        '<div class="teaser-copy"><p class="eyebrow">' + esc(P.eyebrow || "") + '</p><h2 class="section-title" id="practice-teaser-title">' + esc(P.teaserTitle || "Practice Bots") + "</h2><p class=\"section-intro\">" + esc(P.teaserText || "") + "</p>" +
+      teaser.innerHTML = '<div class="teaser-copy"><p class="eyebrow">' + esc(P.eyebrow || "") + '</p><h2 class="section-title" id="practice-teaser-title">' + esc(P.teaserTitle || "Practice Bots") + '</h2><p class="section-intro">' + esc(P.teaserText || "") + "</p>" +
+        '<div class="teaser-tiers">' + tierStripHTML + '</div>' +
         '<p class="teaser-feature">' + esc(P.featureText || "") + "</p>" +
-        '<a class="btn btn-primary" href="practice.html">' + esc(P.teaserCta || "Practice Bots") + "</a></div>";
+        '<div class="teaser-actions"><a class="btn btn-primary" href="practice.html">' + esc(P.teaserCta || "Practice Bots") + '</a><a class="btn btn-ghost" href="practice.html#setup-menus">See in-game menus</a></div></div>' +
+        '<div class="teaser-visual"><a class="teaser-gui-link" href="practice.html#setup-menus"><img class="teaser-gui-img" src="assets/setup/01-bot-type-picker.png" alt="Fave Network in-game Practice Dojo chest menu" width="760" height="728"></a></div>';
+    }
+  }
+
+  function renderCosmeticGallery() {
+    var items = (CFG.cosmetics && CFG.cosmetics.gallery) || [];
+    if (!items.length) return;
+    var homeHost = $("#home-cosmetics-grid");
+    if (homeHost) {
+      homeHost.innerHTML = items.slice(0, 4).map(function (c, i) {
+        return '<a class="cos-showcase-card reveal" href="cosmetics.html" style="--d:' + (i * 60) + 'ms">' +
+          '<div class="cos-showcase-img-wrap"><img class="cos-showcase-img" src="' + esc(c.img) + '" alt="' + esc(c.name) + ' cosmetic preview on Minecraft skin" loading="lazy" decoding="async"></div>' +
+          '<div class="cos-showcase-meta"><span class="micro-badge">' + esc(c.tag) + '</span><h3>' + esc(c.name) + '</h3></div></a>';
+      }).join("");
+    }
+    var pageHost = $("#cos-gallery-grid");
+    if (pageHost) {
+      pageHost.innerHTML = items.map(function (c, i) {
+        return '<button type="button" class="cos-showcase-card reveal" data-pick-cos="' + esc(c.id) + '" style="--d:' + (i * 50) + 'ms">' +
+          '<div class="cos-showcase-img-wrap"><img class="cos-showcase-img" src="' + esc(c.img) + '" alt="' + esc(c.name) + ' 3D skin preview" loading="lazy" decoding="async"></div>' +
+          '<div class="cos-showcase-meta"><span class="micro-badge">' + esc(c.tag) + '</span><h3>' + esc(c.name) + '</h3></div></button>';
+      }).join("");
+      pageHost.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-pick-cos]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-pick-cos");
+        var opt = document.querySelector('.cos-option[data-id="' + id + '"]');
+        if (opt) { opt.click(); var st = $(".cos-layout"); if (st) st.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" }); }
+      });
     }
   }
 
@@ -768,7 +932,7 @@
       '<div class="footer-cols"><nav aria-label="Footer pages"><ul class="footer-links">' + pages + "</ul></nav>" +
         '<nav aria-label="Legal and help"><ul class="footer-links">' + legalLinks + "</ul></nav></div>" +
       '<div class="footer-bottom">' +
-        '<span class="footer-brand"><span class="brand-icon" aria-hidden="true">' + pixelSVG("logo") + "</span>" + esc((f.copyright || "© {year}").replace("{year}", new Date().getFullYear())) + "</span>" +
+        '<span class="footer-brand"><img class="brand-logo brand-logo-sm" src="' + esc((CFG.brand && CFG.brand.logo) || "assets/brand/fave-logo-512.png") + '" alt="' + esc((CFG.brand && CFG.brand.logoAlt) || "Fave Network logo") + '" width="32" height="32">' + esc((f.copyright || "© {year} Fave Network").replace("{year}", new Date().getFullYear())) + "</span>" +
         '<ul class="socials" aria-label="Social links">' + socials.map(function (x) {
           return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + "</a></li>";
         }).join("") + "</ul>" +
@@ -811,7 +975,7 @@
     renderLeaderboard();
     renderExplore();
     renderCreators();
-    renderPractice();
+    renderPractice(); renderCosmeticGallery();
     initTilt();
     initParallax();
     renderMarquee();

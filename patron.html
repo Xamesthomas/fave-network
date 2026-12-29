@@ -9,7 +9,11 @@
   <meta property="og:title" content="Patron — Fave Network">
   <meta property="og:description" content="Support Fave Network as a Patron. Three supporter tiers with clover tags and cosmetic perks.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:image" content="assets/brand/fave-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/brand/fave-og.png">
+  <link rel="icon" href="assets/brand/fave-logo-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/fave-logo-180.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
@@ -21,18 +25,17 @@
   <header class="site-header" id="site-header"></header>
 
   <main id="main">
+    <section class="page-hero tint-green">
+      <div class="container">
+        <p class="eyebrow"><img class="mc-item eyebrow-ic" src="assets/mc/emerald.png" alt="" width="18" height="18">Supporter tiers</p>
+        <h1 class="section-title">Become a Patron</h1>
+        <p class="section-intro">Patron 1, 2 and 3 keep Fave Network online and sit alongside your earned rank.</p>
+      </div>
+    </section>
 
     <section class="section patron" aria-labelledby="patron-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow eyebrow-gold" data-patron-eyebrow></p>
-          <h1 class="section-title" id="patron-title" data-patron-title>Become a Patron</h1>
-          <p class="section-intro" data-patron-intro></p>
-          <div class="patron-controls">
-            <span class="currency-label" data-currency-label></span>
-            <div class="currency currency-lg" data-currency-toggle role="group" aria-label="Currency"></div>
-          </div>
-        </header>
+        <h2 class="sr-only" id="patron-title">Become a Patron</h2>
         <div class="patron-grid" id="patron-grid"></div>
         <p class="patron-note reveal" data-patron-note></p>
       </div>

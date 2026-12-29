@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Practice Bots — Fave Network</title>
-  <meta name="description" content="Practice Bots on Fave Network: Crystal, Mace, Sword, Axe, UHC, Box Fight, Bridge and Practice Dojo bots with Easy, Medium, Hard and God tiers.">
-  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="Train Crystal, Mace, Sword, Axe, UHC, Box Fight, Bridge and Practice Dojo against Easy, Medium, Hard and God bots on Fave Network, with real in-game chest setup menus.">
+  <meta name="theme-color" content="#0241c2">
   <meta property="og:title" content="Practice Bots — Fave Network">
-  <meta property="og:description" content="Train against practice bots on Fave Network, from Easy to God.">
+  <meta property="og:description" content="Train Crystal, Mace, Sword, Axe, UHC, Box Fight, Bridge and Practice Dojo against Easy, Medium, Hard and God bots on Fave Network.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:image" content="assets/brand/fave-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/brand/fave-og.png">
+  <link rel="icon" href="assets/brand/fave-logo-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/fave-logo-180.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
@@ -23,64 +27,101 @@
   <main id="main">
     <section class="page-hero practice-hero">
       <div class="container">
-        <p class="eyebrow" data-practice-eyebrow></p>
+        <p class="eyebrow" data-practice-eyebrow>Training grounds</p>
         <h1 class="section-title" data-practice-title>Practice Bots</h1>
-        <p class="section-intro" data-practice-intro></p>
+        <p class="section-intro" data-practice-intro>Warm up against practice bots built for every PvP style. Pick a bot, choose how hard it fights and decide how it behaves.</p>
+        <div class="hero-pills">
+          <a class="jump-pill" href="#tiers"><img class="mc-item" src="assets/mc/nether_star.png" alt="" width="18" height="18">Easy → God Tiers</a>
+          <a class="jump-pill" href="#bot-types"><img class="mc-item" src="assets/mc/end_crystal.png" alt="" width="18" height="18">8 Bot Types</a>
+          <a class="jump-pill" href="#setup-menus"><img class="mc-item" src="assets/mc/golden_helmet.png" alt="" width="18" height="18">In-Game Menus</a>
+          <a class="jump-pill" href="#picker"><img class="mc-item" src="assets/mc/emerald.png" alt="" width="18" height="18">Try a Setup</a>
+        </div>
       </div>
     </section>
 
-    <section class="section section-tight" aria-labelledby="bots-title">
+    <section class="section section-tight tiers-featured-section" id="tiers" aria-labelledby="tiers-title">
       <div class="container">
         <header class="section-head reveal">
+          <p class="eyebrow">Four difficulty tiers</p>
+          <h2 class="section-title" id="tiers-title" data-tiers-title>Easy, Medium, Hard &amp; God</h2>
+          <p class="section-intro" data-tiers-intro>Step up when a tier starts to feel easy.</p>
+        </header>
+        <div class="tier-grid" id="tier-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="bot-types" aria-labelledby="bots-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Native Minecraft kits</p>
           <h2 class="section-title" id="bots-title" data-bots-title>Bot types</h2>
-          <p class="section-intro" data-bots-intro></p>
+          <p class="section-intro" data-bots-intro>Eight practice styles, each focused on a different way to fight.</p>
         </header>
         <ul class="bot-grid" id="bot-grid"></ul>
       </div>
     </section>
 
-    <section class="section section-flush-top" aria-labelledby="tiers-title">
+    <section class="section" id="setup-menus" aria-labelledby="setup-title">
       <div class="container">
         <header class="section-head reveal">
-          <h2 class="section-title" id="tiers-title" data-tiers-title>Difficulty tiers</h2>
-          <p class="section-intro" data-tiers-intro></p>
+          <p class="eyebrow">In-game chest GUI</p>
+          <h2 class="section-title" id="setup-title" data-setup-title>In-game bot setup menus</h2>
+          <p class="section-intro" data-setup-intro>The exact Minecraft chest menus used on Fave Network to pick a mode, cycle difficulty tiers, set stance and launch a session.</p>
         </header>
-        <ul class="tier-grid" id="tier-grid"></ul>
+        <div class="mc-gui-stage reveal" id="setup-gui-live"></div>
+        <div class="setup-gallery" id="setup-gallery"></div>
       </div>
     </section>
 
-    <section class="section section-flush-top" aria-labelledby="modes-title">
+    <section class="section section-alt" id="modes" aria-labelledby="modes-title">
       <div class="container">
         <header class="section-head reveal">
+          <p class="eyebrow">Stances</p>
           <h2 class="section-title" id="modes-title" data-modes-title>Modes</h2>
-          <p class="section-intro" data-modes-intro></p>
+          <p class="section-intro" data-modes-intro>Choose how the bot behaves.</p>
         </header>
         <ul class="mode-grid" id="mode-grid"></ul>
       </div>
     </section>
 
-    <section class="section section-flush-top picker-section" aria-labelledby="picker-title">
+    <section class="section picker-section" id="picker" aria-labelledby="picker-title">
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow">Interactive preview</p>
           <h2 class="section-title" id="picker-title" data-picker-title>Try a setup</h2>
-          <p class="section-intro" data-picker-intro></p>
+          <p class="section-intro" data-picker-intro>Pick a bot, a tier and a mode to preview your practice session.</p>
         </header>
-        <div class="picker reveal" id="picker"></div>
+        <div class="picker reveal" id="practice-picker"></div>
       </div>
     </section>
 
-    <section class="section section-flush-top" aria-labelledby="settings-title">
+    <section class="section section-alt" id="settings" aria-labelledby="settings-title">
       <div class="container">
         <header class="section-head reveal">
+          <p class="eyebrow">Session controls</p>
           <h2 class="section-title" id="settings-title" data-settings-title>Settings</h2>
-          <p class="section-intro" data-settings-intro></p>
+          <p class="section-intro" data-settings-intro>Adjust a practice session to suit what you want to train.</p>
         </header>
         <ul class="settings-grid" id="settings-grid"></ul>
-        <div class="pathing-feature reveal" id="pathing-feature"></div>
+        <div class="pathing-callout reveal">
+          <img class="mc-item pathing-ic" src="assets/mc/compass_16.png" alt="" width="40" height="40">
+          <div>
+            <h3 data-feature-title>Smart pathing</h3>
+            <p data-feature-text>Smart pathing: bots navigate around obstacles and never get stuck.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <div class="lightbox" id="gui-lightbox" role="dialog" aria-modal="true" aria-labelledby="gui-lightbox-title" hidden>
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="gui-lightbox-img" src="assets/setup/01-bot-type-picker.png" alt="">
+      <h3 id="gui-lightbox-title">Menu preview</h3>
+      <p id="gui-lightbox-caption"></p>
+    </div>
+  </div>
 
   <footer class="footer" id="footer"></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
