@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Status — Fave Network</title>
+  <meta name="description" content="Live status of the Fave Network Minecraft server and Discord bots, with the current player count.">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:title" content="Network Status — Fave Network">
+  <meta property="og:description" content="Live status of the Fave Network Minecraft server and Discord bots.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="status">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero status-hero">
+      <div class="container">
+        <p class="eyebrow">Live</p>
+        <h1 class="section-title">Network Status</h1>
+        <p class="section-intro">See whether the network is online and how many players are in game right now.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="status-panel-title">
+      <div class="container status-layout">
+        <article class="status-panel">
+          <h2 class="vh" id="status-panel-title">Player count</h2>
+          <p class="sample-badge" id="status-sample" hidden>Sample data — not live stats</p>
+          <p class="status-state" id="status-state"><span class="status-dot" aria-hidden="true"></span><span data-state-text>Checking…</span></p>
+          <p class="status-big"><span id="status-players">—</span> <span class="status-max" id="status-max"></span></p>
+          <p class="status-caption">players online</p>
+          <p class="status-updated" id="status-updated"></p>
+          <p class="status-source" id="status-source"></p>
+          <p class="status-ip"><span>Server address</span> <code data-ip></code> <button type="button" class="copy-btn" data-copy-ip>Copy IP</button></p>
+        </article>
+        <article class="services-panel" aria-labelledby="services-title">
+          <h2 id="services-title">Services</h2>
+          <ul class="services-list" id="services-list"></ul>
+          <p class="discord-widget" id="discord-widget" hidden></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/ranks-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

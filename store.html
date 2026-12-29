@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store — Fave Network</title>
+  <meta name="description" content="The Fave Network store: Patron tiers in USD, EUR and GBP. Earned ranks are not for sale.">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:title" content="Store — Fave Network">
+  <meta property="og:description" content="The Fave Network store: Patron tiers in USD, EUR and GBP. Earned ranks are not for sale.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="store">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero tint-green">
+      <div class="container">
+        <p class="eyebrow" data-store-eyebrow></p>
+        <h1 class="section-title" data-store-title>Support Fave</h1>
+        <p class="section-intro" data-store-intro></p>
+      </div>
+    </section>
+
+    <section class="section patron" aria-labelledby="patron-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow-gold" data-patron-eyebrow></p>
+          <h2 class="section-title" id="patron-title" data-patron-title>Become a Patron</h2>
+          <p class="section-intro" data-patron-intro></p>
+          <div class="patron-controls">
+            <span class="currency-label" data-currency-label></span>
+            <div class="currency currency-lg" data-currency-toggle role="group" aria-label="Currency"></div>
+          </div>
+        </header>
+        <div class="patron-grid" id="patron-grid"></div>
+        <p class="patron-note reveal" data-patron-note></p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="earned-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Not for sale</p>
+          <h2 class="section-title" id="earned-title">Earned ranks</h2>
+          <p class="section-intro">VIP, MVP and Champion can't be bought. Play to unlock them.</p>
+        </header>
+        <div class="store-ranks" id="store-ranks"></div>
+        <p class="patron-note" data-store-note></p>
+        <p class="center-links"><a href="ranks.html">See rank perks</a> · <a href="refunds.html">Refund policy</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/ranks-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

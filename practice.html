@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Bots — Fave Network</title>
+  <meta name="description" content="Practice Bots on Fave Network: Crystal, Mace, Sword, Axe, UHC, Box Fight, Bridge and Practice Dojo bots with Easy, Medium, Hard and God tiers.">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:title" content="Practice Bots — Fave Network">
+  <meta property="og:description" content="Train against practice bots on Fave Network, from Easy to God.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="practice">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero practice-hero">
+      <div class="container">
+        <p class="eyebrow" data-practice-eyebrow></p>
+        <h1 class="section-title" data-practice-title>Practice Bots</h1>
+        <p class="section-intro" data-practice-intro></p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="bots-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title" id="bots-title" data-bots-title>Bot types</h2>
+          <p class="section-intro" data-bots-intro></p>
+        </header>
+        <ul class="bot-grid" id="bot-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section section-flush-top" aria-labelledby="tiers-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title" id="tiers-title" data-tiers-title>Difficulty tiers</h2>
+          <p class="section-intro" data-tiers-intro></p>
+        </header>
+        <ul class="tier-grid" id="tier-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section section-flush-top" aria-labelledby="modes-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title" id="modes-title" data-modes-title>Modes</h2>
+          <p class="section-intro" data-modes-intro></p>
+        </header>
+        <ul class="mode-grid" id="mode-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section section-flush-top picker-section" aria-labelledby="picker-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Interactive preview</p>
+          <h2 class="section-title" id="picker-title" data-picker-title>Try a setup</h2>
+          <p class="section-intro" data-picker-intro></p>
+        </header>
+        <div class="picker reveal" id="picker"></div>
+      </div>
+    </section>
+
+    <section class="section section-flush-top" aria-labelledby="settings-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title" id="settings-title" data-settings-title>Settings</h2>
+          <p class="section-intro" data-settings-intro></p>
+        </header>
+        <ul class="settings-grid" id="settings-grid"></ul>
+        <div class="pathing-feature reveal" id="pathing-feature"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/ranks-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

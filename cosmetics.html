@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmetic Preview — Fave Network</title>
+  <meta name="description" content="Preview Fave cosmetics on any Minecraft skin: Santa hat, party hat, crown, halo, wings and cape.">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:title" content="Cosmetic Preview — Fave Network">
+  <meta property="og:description" content="Preview Fave cosmetics on any Minecraft skin: Santa hat, party hat, crown, halo, wings and cape.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="cosmetics">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero tint-violet">
+      <div class="container">
+        <p class="eyebrow" data-cos-eyebrow></p>
+        <h1 class="section-title" data-cos-title>Cosmetic preview</h1>
+        <p class="section-intro" data-cos-intro></p>
+      </div>
+    </section>
+    <section class="section" aria-label="Cosmetic preview tool">
+      <div class="container cos-layout">
+        <div class="cos-stage">
+          <div class="cos-canvas-wrap" id="cos-stage">
+            <canvas id="skin-canvas" aria-label="3D preview of the selected skin. Drag to rotate." role="img"></canvas>
+            <canvas id="skin-fallback" hidden aria-label="2D preview of the selected skin" role="img"></canvas>
+            <div class="cos-loading" id="cos-loading" role="status"><div><div class="spinner" aria-hidden="true"></div>Loading skin…</div></div>
+          </div>
+          <p class="cos-hint">Drag to rotate · scroll or pinch to zoom</p>
+        </div>
+        <div class="cos-panel">
+          <p class="cos-badge" data-cos-badge></p>
+          <form id="cos-form" class="cos-form" novalidate>
+            <label class="vh" for="cos-name">Minecraft username</label>
+            <input type="text" id="cos-name" name="username" placeholder="Minecraft username" autocomplete="off" spellcheck="false" maxlength="32" required>
+            <button class="btn btn-primary" type="submit">Load skin</button>
+          </form>
+          <div class="edition" role="radiogroup" aria-label="Minecraft edition">
+            <label><input type="radio" name="edition" value="java" checked> Java</label>
+            <label><input type="radio" name="edition" value="bedrock"> Bedrock (Geyser)</label>
+          </div>
+          <p class="cos-status" id="cos-status" role="status" aria-live="polite">Showing the default Steve skin. Enter a username to load yours.</p>
+          <h2 class="cos-heading">Cosmetics</h2>
+          <div class="cos-options" id="cos-options" role="group" aria-label="Choose a cosmetic"></div>
+          <div class="view-controls">
+            <button type="button" id="cos-rotate" aria-pressed="true">Auto-rotate: on</button>
+            <button type="button" id="cos-reset">Reset view</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/ranks-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
+  <script defer src="js/vendor/skinview3d.bundle.js"></script>
+  <script defer src="js/cosmetics.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community — Fave Network</title>
+  <meta name="description" content="The Fave Network community: featured creators, the Community Manager rank, leaderboards and our Discord.">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:title" content="Community — Fave Network">
+  <meta property="og:description" content="The Fave Network community: featured creators, the Community Manager rank, leaderboards and our Discord.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="community">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero community-hero">
+      <div class="container">
+        <p class="eyebrow">Community</p>
+        <h1 class="section-title">Where the network comes together</h1>
+        <p class="section-intro">Meet the community, see the featured creators and find your way onto the leaderboards.</p>
+      </div>
+    </section>
+
+    <section class="section creators" id="creators" aria-labelledby="creators-title" hidden>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-creators-eyebrow></p>
+          <h2 class="section-title" id="creators-title" data-creators-title>Featured creators</h2>
+          <p class="section-intro" data-creators-intro></p>
+        </header>
+        <ul class="creator-grid" id="creator-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="community-links-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Get involved</p>
+          <h2 class="section-title" id="community-links-title">Be part of Fave</h2>
+        </header>
+        <div class="explore-grid">
+          <a class="explore-card reveal" href="community-manager.html" data-accent="cm"><div class="icon-stage" data-icon="communityManager"></div><h3>Community Manager</h3><p>A staff-adjacent rank earned by helping the community.</p></a>
+          <a class="explore-card reveal" href="leaderboards.html" data-accent="champion"><div class="icon-stage" data-icon="champion"></div><h3>Leaderboards</h3><p>See who is leading the network.</p></a>
+          <a class="explore-card reveal" href="cosmetics.html" data-accent="mvp"><div class="icon-stage" data-icon="mvp"></div><h3>Cosmetic preview</h3><p>Try hats, halos and wings on your own skin.</p></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/ranks-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

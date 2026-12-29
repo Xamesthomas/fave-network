@@ -3,138 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vantage Network — Ranks, Patrons &amp; Community</title>
-  <meta name="description" content="The official Vantage Network store: earn VIP, MVP and Champion, support the server as a Patron, and see who tops the leaderboards.">
-  <meta name="theme-color" content="#050814">
-  <meta property="og:title" content="Vantage Network">
-  <meta property="og:description" content="Climb the ranks. Earn your view from the top.">
+  <title>Fave Network — Ranks, Patrons &amp; Community</title>
+  <meta name="description" content="The official Fave Network site: earn VIP, MVP and Champion, support the server as a Patron, and see who tops the leaderboards.">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:title" content="Fave Network — Ranks, Patrons &amp; Community">
+  <meta property="og:description" content="The official Fave Network site: earn VIP, MVP and Champion, support the server as a Patron, and see who tops the leaderboards.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/press-start-2p.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-  <script>
-    // Mark JS as available before paint so reveal animations don't flash.
-    document.documentElement.classList.add("js");
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Vantage Network home">
-        <span class="brand-icon" data-icon="logo" aria-hidden="true"></span>
-        <span class="brand-name" data-brand>Vantage</span>
-      </a>
-      <ul class="nav-links" id="nav-links"></ul>
-      <div class="nav-actions">
-        <div class="currency" data-currency-toggle role="group" aria-label="Currency"></div>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-  </header>
+  <header class="site-header" id="site-header"></header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
-      <div class="hero-aurora" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <canvas id="hero-particles" aria-hidden="true"></canvas>
       <div class="hero-orbit" id="hero-orbit" aria-hidden="true"></div>
-      <div class="hero-content container">
-        <p class="eyebrow hero-eyebrow" data-hero-eyebrow></p>
-        <h1 class="wordmark" id="hero-title" data-wordmark>Vantage</h1>
+      <div class="container hero-inner">
+        <p class="hero-eyebrow" data-hero-eyebrow></p>
+        <h1 class="wordmark wordmark-stacked" id="hero-title" data-wordmark><span class="wm-line">Fave</span><span class="wm-line">Network</span></h1>
         <p class="hero-tagline" data-hero-tagline></p>
         <p class="hero-sub" data-hero-sub></p>
-
-        <div class="hero-cta">
-          <div class="status-pill" id="status-pill" data-state="unknown" role="status" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="status-text" data-status-text>Checking status…</span>
-          </div>
-          <button class="ip-chip" type="button" data-copy-ip aria-label="Copy server IP">
-            <span class="ip-label">IP</span>
-            <span class="ip-value" data-ip></span>
-            <span class="ip-copy" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h9v10h-2V3H5zM2 4h9v11H2zm2 2v7h5V6z"/></svg>
-            </span>
-          </button>
+        <div class="hero-meta">
+          <span class="ip-pill"><code data-ip></code><button type="button" class="copy-btn" data-copy-ip>Copy IP</button></span>
+          <span class="status-pill" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text></span></span>
         </div>
-      </div>
 
-      <div class="hero-terrain" aria-hidden="true">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" shape-rendering="crispEdges">
-          <path class="terrain-far" d="M0 220V150h60v-20h50v-30h40v-20h60v30h50v20h70v-40h40v-30h50v-20h40v40h60v30h80v-20h50v-40h30v-30h50v50h40v30h70v-30h60v-20h40v40h60v20h70v-40h50v-20h40v50h60v20h50v70z"/>
-          <path class="terrain-near" d="M0 220v-40h80v-20h60v-30h70v20h60v30h90v-40h50v-20h60v-30h50v40h70v30h80v-20h40v-30h60v-20h40v40h70v30h90v-30h60v-20h50v30h70v20h60v60z"/>
-        </svg>
-      </div>
-
-      <a class="scroll-cue" href="#ranks" aria-label="Scroll to ranks">
-        <span class="scroll-cue-text">Scroll</span>
-        <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-pixel"></span></span>
-      </a>
-    </section>
-
-    <!-- RANKS -->
-    <section class="section ranks" id="ranks" aria-labelledby="ranks-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-ranks-eyebrow></p>
-          <h2 class="section-title" id="ranks-title" data-ranks-title></h2>
-          <p class="section-intro" data-ranks-intro></p>
-        </header>
-        <ol class="rank-grid" id="rank-grid"></ol>
-      </div>
-    </section>
-
-    <!-- PATRON -->
-    <section class="section patron" id="patron" aria-labelledby="patron-title">
-      <div class="patron-glow" aria-hidden="true"></div>
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow eyebrow-gold" data-patron-eyebrow></p>
-          <h2 class="section-title" id="patron-title" data-patron-title></h2>
-          <p class="section-intro" data-patron-intro></p>
-          <div class="patron-controls">
-            <span class="currency-label" data-currency-label></span>
-            <div class="currency currency-lg" data-currency-toggle role="group" aria-label="Currency"></div>
+        <section class="slider" id="hero-slider" aria-roledescription="carousel" aria-label="Featured on Fave">
+          <div class="slider-viewport">
+            <div class="slider-track" aria-live="off"></div>
           </div>
-        </header>
-        <div class="patron-grid" id="patron-grid"></div>
-        <p class="patron-note reveal" data-patron-note></p>
+          <button type="button" class="slider-btn slider-prev" aria-label="Previous slide"></button>
+          <button type="button" class="slider-btn slider-next" aria-label="Next slide"></button>
+          <div class="slider-dots" role="tablist" aria-label="Choose a slide"></div>
+          <p class="slider-status" role="status" aria-live="polite"></p>
+        </section>
       </div>
     </section>
 
-    <!-- COMMUNITY MANAGER -->
-    <section class="section cm" id="community-manager" aria-labelledby="cm-title">
-      <div class="container">
-        <article class="cm-showcase reveal" id="cm-showcase"></article>
-      </div>
-    </section>
-
-    <!-- LEADERBOARD -->
-    <section class="section leaderboard" id="leaderboard" aria-labelledby="lb-title">
+    <section class="section" id="explore" aria-labelledby="explore-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow" data-lb-eyebrow></p>
-          <h2 class="section-title" id="lb-title" data-lb-title></h2>
-          <p class="section-intro" data-lb-intro></p>
+          <p class="eyebrow">Explore</p>
+          <h2 class="section-title" id="explore-title">Find your way around</h2>
+          <p class="section-intro">Ranks you earn, tiers that support the network, and the community behind it all.</p>
         </header>
-        <div class="lb-panel reveal" id="lb-panel"></div>
+        <div class="explore-grid" id="explore-grid"></div>
+      </div>
+    </section>
+    <div class="marquee" id="marquee" aria-hidden="true"></div>
+
+    <section class="section creators" id="creators" aria-labelledby="creators-title" hidden>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-creators-eyebrow></p>
+          <h2 class="section-title" id="creators-title" data-creators-title>Featured creators</h2>
+          <p class="section-intro" data-creators-intro></p>
+        </header>
+        <ul class="creator-grid" id="creator-grid"></ul>
+        <p class="creators-more"><a class="btn btn-ghost" href="community.html">Visit the community page</a></p>
+      </div>
+    </section>
+    <section class="section practice-teaser-section" aria-labelledby="practice-teaser-title">
+      <div class="container">
+        <div class="practice-teaser reveal" id="practice-teaser"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="footer">
-    <div class="container footer-inner" id="footer-inner"></div>
-  </footer>
-
+  <footer class="footer" id="footer"></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script src="js/ranks-config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
 </body>
 </html>

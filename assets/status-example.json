@@ -1,0 +1,11 @@
+{
+  "_comment": "EXAMPLE ONLY. Sample data used by ?statusMock=1 and as documentation of the status endpoint contract. Not live data.",
+  "online": true,
+  "players": { "online": 42, "max": 200 },
+  "services": [
+    { "id": "mc", "name": "Minecraft Server", "online": true },
+    { "id": "bot-main", "name": "Fave Bot", "online": true, "latencyMs": 80 },
+    { "id": "bot-community", "name": "Community Bot", "online": false }
+  ],
+  "updatedAt": "2026-01-01T12:00:00Z"
+}
